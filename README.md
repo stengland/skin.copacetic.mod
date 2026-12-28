@@ -1,3 +1,37 @@
+# Copacetic Mod
+
+A modified version of [Copacetic](https://github.com/realcopacetic/skin.copacetic) by realcopacetic, for
+Kodi 21 (Omega). It isn't the official skin, so please don't report problems with it upstream.
+It has its own ID (`skin.copacetic.mod`), so both can be installed side by side.
+
+### Changes from Copacetic 2.7.0
+
+- The embedded music player shows for any audio, including radio shows and audiobooks that Kodi plays
+  from the video queue (as the Jellyfin add-on does).
+- Chapter number and name in the embedded and full-screen music players, and chapter marks on the
+  full-screen player's progress bar.
+- The Next button moves to the next chapter when there are chapters.
+
+### Branches
+
+- `mod`: this version, based on Copacetic 2.7.0 (upstream's `2.x` branch).
+- `mod-2.6.1`: the earlier version, with its own tile layouts for Favourites.
+- `main`: follows upstream's `main` unchanged. It is now Copacetic 3 for Kodi 22, so don't merge it into `mod`.
+
+### Build and install
+
+    ./build.py
+
+This makes `dist/skin.copacetic.mod-<version>.zip`. In Kodi, use *Settings > Add-ons > Install from zip
+file*. The helper add-ons it needs come from Kodi's own repository.
+
+### Licence
+
+As the original: code under GPL 3.0, designs under CC BY-NC-SA 4.0. Credit for the skin belongs to its authors.
+The original README follows.
+
+---
+
 # Copacetic [![License](https://img.shields.io/badge/License-GPLv3-blue)](https://github.com/jurialmunkey/skin.arctic.horizon.2/blob/master/LICENSE.txt) [![License](https://img.shields.io/badge/license-CC--NC--SA%204.0-green)](http://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 All code contained in this project is licensed under GPL 3.0.
