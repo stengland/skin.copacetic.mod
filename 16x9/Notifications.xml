@@ -24,7 +24,7 @@
 					<item>
 						<description>Next</description>
 						<label>$LOCALIZE[209]</label>
-						<onclick condition="MusicPlayer.HasNext">PlayerControl(Next)</onclick>
+						<onclick condition="[MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]">PlayerControl(Next)</onclick>
 					</item>
 					<item>
 						<description>Artist</description>
@@ -97,7 +97,7 @@
 					<param name="top" value="0" />
 				</include>
 				<include content="Music_Player_Button_Template">
-					<param name="visible" value="MusicPlayer.HasNext" />
+					<param name="visible" value="[MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]" />
 					<param name="focused" value="String.IsEqual(Container($PARAM[id]).Position,2)" />
 					<param name="icon" value="chevron_horizontal" />
 					<param name="rotate_180" value="true" />
@@ -105,7 +105,7 @@
 					<param name="top" value="0" />
 				</include>
 				<include content="Music_Player_Button_Template">
-					<param name="visible" value="!MusicPlayer.HasNext" />
+					<param name="visible" value="![MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]" />
 					<param name="focused" value="String.IsEqual(Container($PARAM[id]).Position,2)" />
 					<param name="icon" value="chevron_horizontal_50%" />
 					<param name="rotate_180" value="true" />
@@ -212,10 +212,10 @@
 		<param name="label_align" default="left" />
 		<param name="label_shift" default="true" />
 		<param name="label1" default="$INFO[MusicPlayer.Title]" />
-		<param name="label2" default="$INFO[MusicPlayer.Artist]" />
+		<param name="label2" default="$VAR[Chapter_Or_Artist_Widget_Label]" />
 		<param name="label2_visible" default="true" />
 		<param name="title_label_scroll" default="false" />
-		<param name="info_label_scroll" default="false" />
+		<param name="info_label_scroll" default="true" />
 		<param name="text_color" default="$VAR[Notification_Widget_Label_Color]" />
 		<definition>
 			<control type="group">
@@ -351,7 +351,7 @@
 		<param name="progress_top" default="0" />
 		<param name="title_label_scroll" default="false" />
 		<param name="label1" default="$INFO[MusicPlayer.Title]" />
-		<param name="label2" default="$INFO[MusicPlayer.Artist]" />
+		<param name="label2" default="$VAR[Chapter_Or_Artist_Widget_Label]" />
 		<param name="center_label_visible" default="false" />
 		<param name="left_label_visible" default="false" />
 		<param name="right_label_visible" default="false" />
@@ -436,7 +436,7 @@
 		<param name="progress_top" default="0" />
 		<param name="title_label_scroll" default="false" />
 		<param name="label1" default="$INFO[MusicPlayer.Title]" />
-		<param name="label2" default="$INFO[MusicPlayer.Artist]" />
+		<param name="label2" default="$VAR[Chapter_Or_Artist_Widget_Label]" />
 		<param name="center_label_visible" default="false" />
 		<param name="left_label_visible" default="false" />
 		<param name="right_label_visible" default="false" />
@@ -519,7 +519,7 @@
 		<param name="visible" default="$EXP[Music_Player_IsVisible] + !$EXP[Trailer_Autoplay_IsVisible]" />
 		<param name="content_visible" default="![Window.IsVisible(volumebar) | Window.IsVisible(notification) | Window.IsVisible(extendedprogressdialog)]" />
 		<param name="label1" default="$INFO[MusicPlayer.Title]" />
-		<param name="label2" default="$INFO[MusicPlayer.Artist]" />
+		<param name="label2" default="$VAR[Chapter_Or_Artist_Widget_Label]" />
 		<param name="label2_visible" default="true" />
 		<definition>
 			<control type="group">
