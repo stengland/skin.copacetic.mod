@@ -921,6 +921,12 @@
 		<value>$INFO[MusicPlayer.Year]$VAR[MusicPlayer_Album_Divider, , ]$INFO[MusicPlayer.Album]</value>
 	</variable>
 
+	<!-- Local patch: artwork for favourites tiles -->
+	<variable name="Favourites_Tile_Art">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+
 	<variable name="Title_Label">
 		<value condition="VideoPlayer.IsFullscreen + String.IsEmpty(VideoPlayer.DBID) + String.Contains(VideoPlayer.Title,.) + !String.IsEmpty(Window(home).Property(Return_Label))">$INFO[Window(home).Property(Return_Label)]</value>
 		<value condition="VideoPlayer.IsFullscreen + !String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]</value>

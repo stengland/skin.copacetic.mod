@@ -140,6 +140,289 @@
 		</control>
 	</include>
 
+	<!-- Local patch: extra layouts for favourites -->
+	<include name="Favourites_Tile_Views">
+		<control type="panel" id="551">
+			<viewtype label="Tiles">icon</viewtype>
+			<visible>true</visible>
+			<left>60</left>
+			<top>200</top>
+			<width>1800</width>
+			<height>760</height>
+			<orientation>vertical</orientation>
+			<preloaditems>2</preloaditems>
+			<onfocus>ClearProperty(Widget_DBID,home)</onfocus>
+			<onleft condition="!$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onleft>
+			<onright condition="$EXP[Music_Player_IsVisible]">SetFocus(3500,1)</onright>
+			<onright condition="!$EXP[Music_Player_IsVisible] + !$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<include content="Default_Scrolltime" condition="!Skin.HasSetting(Quick_Transitions)" />
+			<include content="Quick_Scrolltime" condition="Skin.HasSetting(Quick_Transitions)" />
+			<itemlayout width="360" height="380">
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>320</width>
+							<height>270</height>
+							<texture colordiffuse="ff1c1c1c">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>34</left>
+							<top>34</top>
+							<width>292</width>
+							<height>242</height>
+							<aspectratio align="center" aligny="center">keep</aspectratio>
+							<texture background="true" fallback="flags/blank.png">$VAR[Favourites_Tile_Art]</texture>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>300</top>
+							<width>320</width>
+							<height>50</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>Grid_Title_Small</font>
+							<textcolor>$VAR[Light_Grey_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>false</scroll>
+						</control>
+			</itemlayout>
+			<focusedlayout width="360" height="380">
+						<control type="image">
+							<left>14</left>
+							<top>14</top>
+							<width>332</width>
+							<height>282</height>
+							<texture colordiffuse="$VAR[Accent_Color]">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>320</width>
+							<height>270</height>
+							<texture colordiffuse="ff2b2b2b">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>34</left>
+							<top>34</top>
+							<width>292</width>
+							<height>242</height>
+							<aspectratio align="center" aligny="center">keep</aspectratio>
+							<texture background="true" fallback="flags/blank.png">$VAR[Favourites_Tile_Art]</texture>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>300</top>
+							<width>320</width>
+							<height>50</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>Grid_Title_Small</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>true</scroll>
+						</control>
+			</focusedlayout>
+		</control>
+		<control type="panel" id="552">
+			<viewtype label="Small tiles">icon</viewtype>
+			<visible>true</visible>
+			<left>60</left>
+			<top>180</top>
+			<width>1800</width>
+			<height>810</height>
+			<orientation>vertical</orientation>
+			<preloaditems>2</preloaditems>
+			<onfocus>ClearProperty(Widget_DBID,home)</onfocus>
+			<onleft condition="!$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onleft>
+			<onright condition="$EXP[Music_Player_IsVisible]">SetFocus(3500,1)</onright>
+			<onright condition="!$EXP[Music_Player_IsVisible] + !$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<include content="Default_Scrolltime" condition="!Skin.HasSetting(Quick_Transitions)" />
+			<include content="Quick_Scrolltime" condition="Skin.HasSetting(Quick_Transitions)" />
+			<itemlayout width="225" height="270">
+						<control type="image">
+							<left>12</left>
+							<top>12</top>
+							<width>201</width>
+							<height>176</height>
+							<texture colordiffuse="ff1c1c1c">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>26</left>
+							<top>26</top>
+							<width>173</width>
+							<height>148</height>
+							<aspectratio align="center" aligny="center">keep</aspectratio>
+							<texture background="true" fallback="flags/blank.png">$VAR[Favourites_Tile_Art]</texture>
+						</control>
+						<control type="label">
+							<left>12</left>
+							<top>198</top>
+							<width>201</width>
+							<height>50</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>Grid_Info_Small</font>
+							<textcolor>$VAR[Light_Grey_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>false</scroll>
+						</control>
+			</itemlayout>
+			<focusedlayout width="225" height="270">
+						<control type="image">
+							<left>6</left>
+							<top>6</top>
+							<width>213</width>
+							<height>188</height>
+							<texture colordiffuse="$VAR[Accent_Color]">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>12</left>
+							<top>12</top>
+							<width>201</width>
+							<height>176</height>
+							<texture colordiffuse="ff2b2b2b">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>26</left>
+							<top>26</top>
+							<width>173</width>
+							<height>148</height>
+							<aspectratio align="center" aligny="center">keep</aspectratio>
+							<texture background="true" fallback="flags/blank.png">$VAR[Favourites_Tile_Art]</texture>
+						</control>
+						<control type="label">
+							<left>12</left>
+							<top>198</top>
+							<width>201</width>
+							<height>50</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>Grid_Info_Small</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>true</scroll>
+						</control>
+			</focusedlayout>
+		</control>
+		<control type="list" id="553">
+			<viewtype label="Row">bigicon</viewtype>
+			<visible>true</visible>
+			<left>60</left>
+			<centertop>50%</centertop>
+			<width>1800</width>
+			<height>430</height>
+			<orientation>horizontal</orientation>
+			<preloaditems>2</preloaditems>
+			<onfocus>ClearProperty(Widget_DBID,home)</onfocus>
+			<onleft>553</onleft>
+			<onright>553</onright>
+			<onup condition="$EXP[Music_Player_IsVisible]">SetFocus(3500,1)</onup>
+			<onup condition="!$EXP[Music_Player_IsVisible] + !$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onup>
+			<ondown condition="!$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</ondown>
+			<include content="Default_Scrolltime" condition="!Skin.HasSetting(Quick_Transitions)" />
+			<include content="Quick_Scrolltime" condition="Skin.HasSetting(Quick_Transitions)" />
+			<itemlayout width="360" height="430">
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>320</width>
+							<height>320</height>
+							<texture colordiffuse="ff1c1c1c">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>34</left>
+							<top>34</top>
+							<width>292</width>
+							<height>292</height>
+							<aspectratio align="center" aligny="center">keep</aspectratio>
+							<texture background="true" fallback="flags/blank.png">$VAR[Favourites_Tile_Art]</texture>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>350</top>
+							<width>320</width>
+							<height>50</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>Grid_Title_Small</font>
+							<textcolor>$VAR[Light_Grey_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>false</scroll>
+						</control>
+			</itemlayout>
+			<focusedlayout width="360" height="430">
+						<control type="image">
+							<left>14</left>
+							<top>14</top>
+							<width>332</width>
+							<height>332</height>
+							<texture colordiffuse="$VAR[Accent_Color]">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>320</width>
+							<height>320</height>
+							<texture colordiffuse="ff2b2b2b">views/white_100.png</texture>
+						</control>
+						<control type="image">
+							<left>34</left>
+							<top>34</top>
+							<width>292</width>
+							<height>292</height>
+							<aspectratio align="center" aligny="center">keep</aspectratio>
+							<texture background="true" fallback="flags/blank.png">$VAR[Favourites_Tile_Art]</texture>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>350</top>
+							<width>320</width>
+							<height>50</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>Grid_Title_Small</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>true</scroll>
+						</control>
+			</focusedlayout>
+		</control>
+	</include>
+
+	<include name="Favourites_Menu_Options">
+		<item id="1">
+			<description>Layout / Tiles</description>
+			<onclick>SetFocus(50)</onclick>
+			<label>$VAR[Copacetic_Chevron_Left] Tiles $VAR[Copacetic_Chevron_Right]</label>
+			<label2>$LOCALIZE[31005] $VAR[Copacetic_Divider_Bold] Tiles</label2>
+			<property name="ActionLeft">Container.PreviousViewMode</property>
+			<property name="ActionRight">Container.NextViewMode</property>
+			<visible>String.IsEqual(Container.ViewMode,Tiles)</visible>
+		</item>
+		<item id="1">
+			<description>Layout / Small tiles</description>
+			<onclick>SetFocus(50)</onclick>
+			<label>$VAR[Copacetic_Chevron_Left] Small tiles $VAR[Copacetic_Chevron_Right]</label>
+			<label2>$LOCALIZE[31005] $VAR[Copacetic_Divider_Bold] Small tiles</label2>
+			<property name="ActionLeft">Container.PreviousViewMode</property>
+			<property name="ActionRight">Container.NextViewMode</property>
+			<visible>String.IsEqual(Container.ViewMode,Small tiles)</visible>
+		</item>
+		<item id="1">
+			<description>Layout / Row</description>
+			<onclick>SetFocus(50)</onclick>
+			<label>$VAR[Copacetic_Chevron_Left] Row $VAR[Copacetic_Chevron_Right]</label>
+			<label2>$LOCALIZE[31005] $VAR[Copacetic_Divider_Bold] Row</label2>
+			<property name="ActionLeft">Container.PreviousViewMode</property>
+			<property name="ActionRight">Container.NextViewMode</property>
+			<visible>String.IsEqual(Container.ViewMode,Row)</visible>
+		</item>
+	</include>
+
 	<include name="favourites_Views">
 		<param name="visible" default="!$EXP[Infoscreen_IsVisible] + !$EXP[TransparentDialog_IsVisible]" />
 		<definition>
@@ -167,6 +450,7 @@
 				<visible>$PARAM[visible]</visible>
 				<include content="Visible_Fade_Delayed_Long_Animation" />
 				<include content="ListView_Container" />
+				<include content="Favourites_Tile_Views" />
 			</control>
 		</definition>
 	</include>
@@ -778,6 +1062,7 @@
 				</focusedlayout>
 				<content>
 					<include content="ListView_Menu_Options" condition="!Skin.HasSetting(Kiosk_Mode)" />
+					<include content="Favourites_Menu_Options" condition="Window.Is(favouritesbrowser) + !Skin.HasSetting(Kiosk_Mode)" />
 					<include content="BillboardView_Menu_Options" condition="$EXP[BillboardView_Enabled] + !Skin.HasSetting(Kiosk_Mode)" />
 					<include content="ShowcaseView_Menu_Options" condition="$EXP[ShowcaseView_Enabled] + !Skin.HasSetting(Kiosk_Mode)" />
 					<include content="StripView_Menu_Options" condition="$EXP[StripView_Enabled] + !Skin.HasSetting(Kiosk_Mode)" />

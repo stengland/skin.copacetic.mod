@@ -225,6 +225,10 @@
 		<onright condition="$EXP[ListView_IsVisible] + Integer.IsLessOrEqual(Container.NumItems,11) + !$EXP[Infoscreen_IsVisible] + !$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onright>
 		<onright condition="$EXP[ListView_IsVisible] + Integer.IsLessOrEqual(Container.NumItems,11) + !$EXP[Infoscreen_IsVisible] + $EXP[Hidden_Options_Menu_Disabled]">50</onright>
 		<onright condition="$EXP[ListView_IsVisible] + Integer.IsGreater(Container.NumItems,12) + !$EXP[Infoscreen_IsVisible]">SetFocus(4013)</onright>
+		<onback condition="Window.Is(favouritesbrowser) + !$EXP[ListView_IsVisible]">50</onback>
+		<onleft condition="Window.Is(favouritesbrowser) + !$EXP[ListView_IsVisible]">50</onleft>
+		<ondown condition="Window.Is(favouritesbrowser) + !$EXP[ListView_IsVisible]">50</ondown>
+		<onright condition="Window.Is(favouritesbrowser) + !$EXP[ListView_IsVisible] + !$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onright>
 		<onback condition="$EXP[BillboardView_IsVisible] + !$EXP[Infoscreen_IsVisible]">501</onback>
 		<onup condition="$EXP[BillboardView_IsVisible] + !$EXP[Infoscreen_IsVisible] + !$EXP[Hidden_Options_Menu_Disabled]">SetFocus(3000,0,absolute)</onup>
 		<onup condition="$EXP[BillboardView_IsVisible] + !$EXP[Infoscreen_IsVisible] + $EXP[Hidden_Options_Menu_Disabled]">501</onup>
