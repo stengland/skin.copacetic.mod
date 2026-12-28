@@ -52,11 +52,11 @@
 			<height>60</height>
 			<texturefocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_focused_60.png</texturefocus>
 			<texturenofocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_unfocused_60.png</texturenofocus>
-			<usealttexture>!MusicPlayer.HasNext</usealttexture>
+			<usealttexture>![MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]</usealttexture>
 			<alttexturefocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_50%_focused_60.png</alttexturefocus>
 			<alttexturenofocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_50%_unfocused_60.png</alttexturenofocus>
 			<onfocus>SetProperty(MusicOSD_Controls,$LOCALIZE[209],musicosd)</onfocus>
-			<onclick condition="MusicPlayer.HasNext">PlayerControl(Next)</onclick>
+			<onclick condition="[MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]">PlayerControl(Next)</onclick>
 			<onup>60</onup>
 			<ondown condition="!Skin.String(Music_Rating_Like_Threshold)">10</ondown>
 			<ondown condition="Skin.String(Music_Rating_Like_Threshold)">11</ondown>

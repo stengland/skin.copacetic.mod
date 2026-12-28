@@ -932,6 +932,24 @@
 		<value>$LOCALIZE[31407]</value>
 	</variable>
 
+	<!-- Local patch: chapters on the music screen -->
+	<variable name="Chapter_Or_Track_Info_Label">
+		<value condition="Integer.IsGreater(Player.ChapterCount,1) + !String.IsEmpty(Player.ChapterName)">$INFO[Player.ChapterName] ($INFO[Player.Chapter]$INFO[Player.ChapterCount, / ])</value>
+		<value>[UPPERCASE]$INFO[MusicPlayer.Artist]$VAR[MusicPlayer_Year_Divider, ]$INFO[MusicPlayer.Year, ]$VAR[MusicPlayer_Album_Divider, , ]$INFO[MusicPlayer.Album][/UPPERCASE]</value>
+	</variable>
+	<variable name="Chapter_Or_Artist_Label">
+		<value condition="Integer.IsGreater(Player.ChapterCount,1) + !String.IsEmpty(Player.ChapterName)">$INFO[Player.ChapterName]</value>
+		<value>$INFO[MusicPlayer.Artist]</value>
+	</variable>
+	<variable name="Chapter_Or_Artist_Widget_Label">
+		<value condition="Integer.IsGreater(Player.ChapterCount,1) + !String.IsEmpty(Player.ChapterName)">$INFO[Player.Chapter]$INFO[Player.ChapterCount,/]$INFO[Player.ChapterName,  ]</value>
+		<value>$INFO[MusicPlayer.Artist]</value>
+	</variable>
+	<variable name="Chapter_Or_Album_Label">
+		<value condition="Integer.IsGreater(Player.ChapterCount,1) + !String.IsEmpty(Player.ChapterName)">$INFO[Player.Chapter]$INFO[Player.ChapterCount, / ]</value>
+		<value>$INFO[MusicPlayer.Year]$VAR[MusicPlayer_Album_Divider, , ]$INFO[MusicPlayer.Album]</value>
+	</variable>
+
 	<variable name="Title_Label">
 		<value condition="VideoPlayer.IsFullscreen + String.IsEmpty(VideoPlayer.DBID) + String.Contains(VideoPlayer.Title,.) + !String.IsEmpty(Window(home).Property(Return_Label))">$INFO[Window(home).Property(Return_Label)]</value>
 		<value condition="VideoPlayer.IsFullscreen + !String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]</value>

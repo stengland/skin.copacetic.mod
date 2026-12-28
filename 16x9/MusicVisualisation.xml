@@ -49,8 +49,8 @@
 			<include content="visualisation_Title_and_Info">
 				<param name="visible" value="!Window.IsVisible(musicosd)" />
 				<param name="left" value="120" />
-				<param name="title" value="$INFO[MusicPlayer.Artist]" />
-				<param name="info" value="$INFO[MusicPlayer.Year]$VAR[MusicPlayer_Album_Divider, , ]$INFO[MusicPlayer.Album]" />
+				<param name="title" value="$VAR[Chapter_Or_Artist_Label]" />
+				<param name="info" value="$VAR[Chapter_Or_Album_Label]" />
 			</include>
 			<include content="visualisation_Title_and_Info">
 				<param name="visible" value="MusicPlayer.HasNext + !String.IsEmpty(MusicPlayer.offset(1).Title)" />
@@ -85,7 +85,7 @@
 				<param name="width" value="1020" />
 				<param name="title" value="$INFO[MusicPlayer.Title]" />
 				<param name="title_font" value="Showcase_Title" />
-				<param name="info" value="[UPPERCASE]$INFO[MusicPlayer.Artist]$VAR[MusicPlayer_Year_Divider, ]$INFO[MusicPlayer.Year, ]$VAR[MusicPlayer_Album_Divider, , ]$INFO[MusicPlayer.Album][/UPPERCASE]" />
+				<param name="info" value="$VAR[Chapter_Or_Track_Info_Label]" />
 				<param name="info_font" value="Visualisation_Info" />
 				<include content="Like_focused" condition="Skin.String(Music_Rating_Like_Threshold)">
 					<param name="visible" value="!Integer.IsLess(Window(home).Property(MusicPlayer_UserRating),Skin.String(Music_Rating_Like_Threshold)) + !Window.IsVisible(musicosd)" />

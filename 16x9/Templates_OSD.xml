@@ -58,6 +58,7 @@
 				<param name="progress_id" value="1" />
 				<param name="left_label" value="$INFO[Player.Time]" />
 				<param name="right_label" value="$INFO[Player.Duration]" />
+				<param name="include_ranges" value="true" />
 				<param name="text_color" value="$VAR[visualisation_Label_Color]" />
 			</include>
 			<include content="Player_Progress" condition="!Skin.String(visualisation_Layout,Large)">
@@ -69,6 +70,7 @@
 				<param name="progress_id" value="1" />
 				<param name="left_label" value="$INFO[Player.Time]" />
 				<param name="right_label" value="$INFO[Player.Duration]" />
+				<param name="include_ranges" value="true" />
 				<param name="text_color" value="$VAR[Light_Color]" />
 			</include>
 			<nested />

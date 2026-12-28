@@ -195,7 +195,7 @@
 				<centerleft>50%</centerleft>
 				<centertop>50%</centertop>
 				<control type="group">
-					<visible>[MusicPlayer.Offset(0).Exists | Player.HasVideo] + !Player.Paused + !Player.Forwarding + !Player.Rewinding</visible>
+					<visible>[MusicPlayer.Offset(0).Exists | Player.HasAudio | Player.HasVideo] + !Player.Paused + !Player.Forwarding + !Player.Rewinding</visible>
 					<include content="Visible_Fade_Delayed_Animation" />
 					<control type="image">
 						<animation effect="zoom" end="100, $PARAM[maxbarheight1]" center="0,$PARAM[width]" time="NowPlaying_Bar_1" delay="NowPlaying_Bar_1_Delay" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
