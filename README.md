@@ -1,7 +1,7 @@
 # Copacetic Mod
 
 A modified version of [Copacetic](https://github.com/realcopacetic/skin.copacetic) by realcopacetic, for
-Kodi 21 (Omega). It isn't the official skin: please report problems with this version here, not upstream.
+Kodi 21 (Omega). It isn't the official skin, so please don't report problems with it upstream.
 It has its own ID (`skin.copacetic.mod`), so both can be installed side by side.
 
 ### Changes from Copacetic 2.6.1
