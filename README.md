@@ -16,14 +16,24 @@ It has its own ID (`skin.copacetic.mod`), so both can be installed side by side.
 
 - `mod`: this version, based on Copacetic 2.7.0 (upstream's `2.x` branch).
 - `mod-2.6.1`: the earlier version, with its own tile layouts for Favourites.
+- `repo`: the published build that Kodi downloads; made by `publish.py`.
 - `main`: follows upstream's `main` unchanged. It is now Copacetic 3 for Kodi 22, so don't merge it into `mod`.
 
-### Build and install
+### Install
 
-    ./build.py
+1. Download [repository.copacetic.mod-1.0.0.zip](https://raw.githubusercontent.com/stengland/skin.copacetic.mod/repo/repository.copacetic.mod/repository.copacetic.mod-1.0.0.zip)
+   and copy it somewhere Kodi can open it.
+2. In *Settings > Add-ons*, use *Install from zip file* to install it (this needs *Unknown sources* turned on).
+3. Choose *Install from repository > Copacetic Mod Repository > Look and feel > Skin > Copacetic Mod*.
 
-This makes `dist/skin.copacetic.mod-<version>.zip`. In Kodi, use *Settings > Add-ons > Install from zip
-file*. The helper add-ons it needs come from Kodi's own repository.
+Kodi then updates the skin by itself. If you first installed the skin from a zip, install it once from the
+repository, or it won't get updates.
+
+### Build and publish
+
+- `./build.py` makes `dist/skin.copacetic.mod-<version>.zip`.
+- `./publish.py --push` builds the skin and replaces the `repo` branch, which is what Kodi checks. Raise the
+  version in `addon.xml` first.
 
 ### Licence
 

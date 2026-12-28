@@ -7,7 +7,7 @@ import re, subprocess, xml.dom.minidom, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SKIP = re.compile(r"^(\.|build\.py$)")
+SKIP = re.compile(r"^(\.|build\.py$|publish\.py$|repository/)")
 
 names = subprocess.run(["git", "ls-files", "-z"], cwd=HERE, check=True, capture_output=True, text=True).stdout.split("\0")
 files = [n for n in names if n and not SKIP.match(n)]

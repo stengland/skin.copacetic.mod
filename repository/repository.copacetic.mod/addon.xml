@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.copacetic.mod" name="Copacetic Mod Repository" version="1.0.0" provider-name="stengland">
+	<extension point="xbmc.addon.repository" name="Copacetic Mod Repository">
+		<dir minversion="20.9.0" maxversion="21.8.9">
+			<info compressed="false">https://raw.githubusercontent.com/stengland/skin.copacetic.mod/repo/addons.xml</info>
+			<checksum verify="sha256">https://raw.githubusercontent.com/stengland/skin.copacetic.mod/repo/addons.xml.sha256</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/stengland/skin.copacetic.mod/repo/</datadir>
+			<hashes>sha256</hashes>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Updates for the Copacetic Mod skin</summary>
+		<description lang="en_GB">Installs and updates Copacetic Mod, a modified version of the Copacetic skin for Kodi 21. Not an official Copacetic repository.</description>
+		<platform>all</platform>
+		<license>GPL-3.0-only</license>
+		<source>https://github.com/stengland/skin.copacetic.mod</source>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>
