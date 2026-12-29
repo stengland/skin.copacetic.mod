@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Copacetic Mod: chapter list for audio. Kodi fills list 11 and jumps to the chapter chosen. -->
+	<include name="Audio_Chapters_List">
+		<control type="button" id="4010">
+			<visible allowhiddenfocus="true">false</visible>
+			<onfocus>SetFocus(11)</onfocus>
+		</control>
+		<control type="image">
+			<texture colordiffuse="f0101010">views/white_100.png</texture>
+		</control>
+		<control type="label">
+			<left>300</left>
+			<top>60</top>
+			<width>1320</width>
+			<height>60</height>
+			<font>Title_Breadcrumb_Label</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[MusicPlayer.Title]</label>
+		</control>
+		<control type="list" id="11">
+			<viewtype label="Chapters">list</viewtype>
+			<left>260</left>
+			<top>150</top>
+			<width>1400</width>
+			<height>858</height>
+			<orientation>vertical</orientation>
+			<onup>11</onup>
+			<ondown>11</ondown>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<scrolltime>200</scrolltime>
+			<itemlayout width="1400" height="66">
+				<control type="label">
+					<left>40</left>
+					<width>170</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<font>List_Info</font>
+					<textcolor>$VAR[Light_Grey_Color]</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+				<control type="label">
+					<left>220</left>
+					<width>1160</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<font>List_Unfocused</font>
+					<textcolor>$VAR[Light_Grey_Color]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<scroll>false</scroll>
+				</control>
+			</itemlayout>
+			<focusedlayout width="1400" height="66">
+				<control type="image">
+					<width>1400</width>
+					<height>66</height>
+					<texture colordiffuse="ff333333">views/white_100.png</texture>
+				</control>
+				<control type="image">
+					<width>6</width>
+					<height>66</height>
+					<texture colordiffuse="$VAR[Accent_Color]">views/white_100.png</texture>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<width>170</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<font>List_Info</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+				<control type="label">
+					<left>220</left>
+					<width>1160</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<font>List_Unfocused</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<scroll>true</scroll>
+				</control>
+			</focusedlayout>
+		</control>
+	</include>
+
+	<include name="Video_Bookmarks_List">
+		<include content="videobookmarks_Hidden" />
+		<include content="Default_Dialog_Panel_Layout">
+			<param name="visible" value="![$EXP[Hidden_Focus_Setter] | Window.IsVisible(shutdownmenu) | Window.IsVisible(sliderdialog) | Window.IsVisible(selectdialog) | Window.IsVisible(filebrowser) | Window.IsVisible(subtitlesearch) | Window.IsVisible(virtualkeyboard)]" />
+			<param name="panel_edge_top" value="540" />
+			<param name="panel_edge_bottom" value="0" />
+			<param name="panel_edge_left" value="0" />
+			<param name="panel_edge_right" value="0" />
+			<include content="Breadcrumb_Label">
+				<param name="bar" value="false" />
+				<param name="title_label" value="$INFO[Container(11).ListItem.Label]" />
+				<param name="info_label_visible" value="true" />
+				<param name="info_label" value="$VAR[11_ListItem_Label2_Divider_Bold,, ]$INFO[Container(11).ListItem.Label2]" />
+				<animation effect="slide" start="0" end="12,911" time="0" condition="true">Conditional</animation>
+			</include>
+			<include content="Button_Group_Template">
+				<param name="right" value="72" />
+				<param name="onup" value="11" />
+				<param name="onleft" value="11" />
+				<param name="include_textures" value="false" />
+				<param name="include_labels" value="true" />
+				<param name="show_labels" value="true" />
+				<param name="button1" value="true" />
+				<param name="button1_id" value="2" />
+				<param name="button1_label" value="$LOCALIZE[31631]" />
+				<param name="button2" value="true" />
+				<param name="button2_id" value="3" />
+				<param name="button2_label" value="$LOCALIZE[31632]" />
+				<param name="button3" value="true" />
+				<param name="button3_id" value="4" />
+				<param name="button3_label" value="$LOCALIZE[31633]" />
+			</include>
+		</include>
+		<include content="GridView_Art_Fanart">
+			<param name="target_id" value="11" />
+			<param name="art_icon" value="videobookmarks" />
+			<param name="focus_border_visible" value="!ControlGroup(4000).HasFocus" />
+			<visible>![$EXP[Hidden_Focus_Setter] | Window.IsVisible(shutdownmenu) | Window.IsVisible(sliderdialog) | Window.IsVisible(selectdialog) | Window.IsVisible(filebrowser) | Window.IsVisible(subtitlesearch) | Window.IsVisible(virtualkeyboard)]</visible>
+			<include content="Visible_Fade_Delayed_Long_Animation" />
+			<animation effect="slide" start="0" end="0,234" time="0" condition="true">Conditional</animation>
+		</include>
+	</include>
+</includes>

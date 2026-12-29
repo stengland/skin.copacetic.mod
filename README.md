@@ -10,7 +10,8 @@ It has its own ID (`skin.copacetic.mod`), so both can be installed side by side.
   from the video queue (as the Jellyfin add-on does).
 - Chapter number and name in the embedded and full-screen music players, and chapter marks on the
   full-screen player's progress bar.
-- The Next button moves to the next chapter when there are chapters.
+- The skip buttons move by chapter in audio with chapters. (Kodi's own only do that for video.)
+- The Playlist button opens a chapter list for audio with chapters; pick one to jump to it.
 
 ### Branches
 

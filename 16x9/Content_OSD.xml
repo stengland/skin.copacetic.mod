@@ -7,7 +7,8 @@
 			<param name="description" value="Previous" />
 			<param name="icon" value="arrow_horizontal" />
 			<onfocus>SetProperty(MusicOSD_Controls,$LOCALIZE[210],musicosd)</onfocus>
-			<onclick>PlayerControl(Previous)</onclick>
+			<onclick condition="$EXP[Audio_HasChapters]">RunScript(special://skin/extras/scripts/chapters.py,previous)</onclick>
+			<onclick condition="!$EXP[Audio_HasChapters]">PlayerControl(Previous)</onclick>
 			<onup>60</onup>
 			<ondown>9</ondown>
 		</include>
@@ -52,11 +53,12 @@
 			<height>60</height>
 			<texturefocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_focused_60.png</texturefocus>
 			<texturenofocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_unfocused_60.png</texturenofocus>
-			<usealttexture>![MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]</usealttexture>
+			<usealttexture>![MusicPlayer.HasNext | $EXP[Audio_HasChapters]]</usealttexture>
 			<alttexturefocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_50%_focused_60.png</alttexturefocus>
 			<alttexturenofocus colordiffuse="$VAR[Light_Color]">icons/icon_arrow_horizontal_50%_unfocused_60.png</alttexturenofocus>
 			<onfocus>SetProperty(MusicOSD_Controls,$LOCALIZE[209],musicosd)</onfocus>
-			<onclick condition="[MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]">PlayerControl(Next)</onclick>
+			<onclick condition="$EXP[Audio_HasChapters]">RunScript(special://skin/extras/scripts/chapters.py,next)</onclick>
+			<onclick condition="!$EXP[Audio_HasChapters] + MusicPlayer.HasNext">PlayerControl(Next)</onclick>
 			<onup>60</onup>
 			<ondown condition="!Skin.String(Music_Rating_Like_Threshold)">10</ondown>
 			<ondown condition="Skin.String(Music_Rating_Like_Threshold)">11</ondown>
@@ -110,9 +112,11 @@
 			<param name="id" value="5" />
 			<param name="description" value="Playlist" />
 			<param name="icon" value="discs" />
-			<onfocus>SetProperty(MusicOSD_Controls,$LOCALIZE[31305],musicosd)</onfocus>
+			<onfocus condition="!$EXP[Audio_HasChapters]">SetProperty(MusicOSD_Controls,$LOCALIZE[31305],musicosd)</onfocus>
+			<onfocus condition="$EXP[Audio_HasChapters]">SetProperty(MusicOSD_Controls,Chapters,musicosd)</onfocus>
 			<onclick>Dialog.Close(all, true)</onclick>
-			<onclick>ActivateWindow(musicplaylist)</onclick>
+			<onclick condition="!$EXP[Audio_HasChapters]">ActivateWindow(musicplaylist)</onclick>
+			<onclick condition="$EXP[Audio_HasChapters]">ActivateWindow(videobookmarks)</onclick>
 			<onup>7</onup>
 			<ondown>60</ondown>
 		</include>

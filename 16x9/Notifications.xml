@@ -15,7 +15,8 @@
 					<item>
 						<description>Previous</description>
 						<label>$LOCALIZE[210]</label>
-						<onclick>PlayerControl(Previous)</onclick>
+						<onclick condition="$EXP[Audio_HasChapters]">RunScript(special://skin/extras/scripts/chapters.py,previous)</onclick>
+						<onclick condition="!$EXP[Audio_HasChapters]">PlayerControl(Previous)</onclick>
 					</item>
 					<item>
 						<description>Pause</description>
@@ -24,13 +25,21 @@
 					<item>
 						<description>Next</description>
 						<label>$LOCALIZE[209]</label>
-						<onclick condition="[MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]">PlayerControl(Next)</onclick>
+						<onclick condition="$EXP[Audio_HasChapters]">RunScript(special://skin/extras/scripts/chapters.py,next)</onclick>
+						<onclick condition="!$EXP[Audio_HasChapters] + MusicPlayer.HasNext">PlayerControl(Next)</onclick>
 					</item>
 					<item>
 						<description>Artist</description>
+						<visible>!$EXP[Audio_HasChapters]</visible>
 						<label>$LOCALIZE[557]</label>
 						<onclick>Dialog.Close(all)</onclick>
 						<onclick>ActivateWindow(music,musicdb://albums/?xsp=%7b%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22artist%22%2c%22operator%22%3a%22is%22%2c%22value%22%3a%5b$ESCINFO[MusicPlayer.Artist]%5d%7d%5d%7d%2c%22type%22%3a%22albums%22%7d,return)</onclick>
+					</item>
+					<item>
+						<description>Chapters</description>
+						<visible>$EXP[Audio_HasChapters]</visible>
+						<label>Chapters</label>
+						<onclick>ActivateWindow(videobookmarks)</onclick>
 					</item>
 					<item>
 						<description>Stop</description>
@@ -97,7 +106,7 @@
 					<param name="top" value="0" />
 				</include>
 				<include content="Music_Player_Button_Template">
-					<param name="visible" value="[MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]" />
+					<param name="visible" value="[MusicPlayer.HasNext | $EXP[Audio_HasChapters]]" />
 					<param name="focused" value="String.IsEqual(Container($PARAM[id]).Position,2)" />
 					<param name="icon" value="chevron_horizontal" />
 					<param name="rotate_180" value="true" />
@@ -105,7 +114,7 @@
 					<param name="top" value="0" />
 				</include>
 				<include content="Music_Player_Button_Template">
-					<param name="visible" value="![MusicPlayer.HasNext | Integer.IsGreater(Player.ChapterCount,1)]" />
+					<param name="visible" value="![MusicPlayer.HasNext | $EXP[Audio_HasChapters]]" />
 					<param name="focused" value="String.IsEqual(Container($PARAM[id]).Position,2)" />
 					<param name="icon" value="chevron_horizontal_50%" />
 					<param name="rotate_180" value="true" />
@@ -114,7 +123,15 @@
 				</include>
 				<include content="Music_Player_Button_Template">
 					<param name="focused" value="String.IsEqual(Container($PARAM[id]).Position,3)" />
+					<param name="visible" value="!$EXP[Audio_HasChapters]" />
 					<param name="icon" value="artist" />
+					<param name="left" value="0" />
+					<param name="top" value="60" />
+				</include>
+				<include content="Music_Player_Button_Template">
+					<param name="focused" value="String.IsEqual(Container($PARAM[id]).Position,3)" />
+					<param name="visible" value="$EXP[Audio_HasChapters]" />
+					<param name="icon" value="list" />
 					<param name="left" value="0" />
 					<param name="top" value="60" />
 				</include>
